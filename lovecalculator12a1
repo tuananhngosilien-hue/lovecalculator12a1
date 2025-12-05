@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Love Calculator 12A1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffebee;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .form-container {
+            margin: 20px auto;
+            max-width: 700px;
+            background-color: #fff0f5;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        label {
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        input[type="text"] {
+            width: 260px;
+            padding: 10px;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: #ffffff;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        button {
+            padding: 10px 18px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.25s, transform 0.08s;
+        }
+        button:hover { background-color: #ff1493; }
+        button:active { transform: translateY(1px); }
+        button.secondary {
+            background-color: #fff;
+            color: #ff69b4;
+            border: 2px solid #ff69b4;
+        }
+        #result {
+            margin-top: 16px;
+            font-size: 20px;
+            color: #ff2d7f;
+            min-height: 72px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.25s, transform 0.25s;
+            text-align: center;
+            padding: 12px;
+        }
+        #result.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #result strong {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        #result .message {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #8a2be2;
+        }
+        #result .quote {
+            font-style: italic;
+            font-size: 15px;
+            color: #555;
+            max-width: 620px;
+        }
+
+        .introduction {
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: left;
+            line-height: 1.6;
+            background-color: #ffffff;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.12);
+        }
+        .introduction h2 { color: #ff69b4; margin-top: 0; }
+        @media (max-width: 520px) {
+            input[type="text"] { width: 100%; max-width: 320px; }
+            .row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Love Calculator 12A1</h1>
+
+        <div class="form-container" aria-labelledby="formTitle">
+            <form id="loveForm" onsubmit="calculateLove(event)" novalidate>
+                <div class="row">
+                    <label for="person1">Tên 1</label>
+                    <input type="text" id="person1" name="person1" placeholder="Ví dụ: Lan" autocomplete="off" />
+                </div>
+                <div class="row">
+                    <label for="person2">Tên 2</label>
+                    <input type="text" id="person2" name="person2" placeholder="Ví dụ: An" autocomplete="off" />
+                </div>
+
+                <div class="buttons">
+                    <button type="submit">Tính Tình Yêu</button>
+                    <button type="button" class="secondary" onclick="clearForm()">Xóa</button>
+                </div>
+            </form>
+
+            <div id="result" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="introduction">
+            <h2>Định nghĩa về Tình Yêu</h2>
+            <p>Tình yêu là một từ có nhiều ý nghĩa khác nhau trong các ngữ cảnh khác nhau. Nó thường được định nghĩa là một tình cảm mạnh mẽ dành cho một người khác, có thể là tình mẫu tử, tình dục, hoặc dựa trên sự ngưỡng mộ, và đôi khi thậm chí còn mở rộng đến các vật thể hoặc thậm chí là thức ăn. Có sự khác biệt trong khái niệm tình yêu ngay cả giữa các nền văn hóa và quốc gia, khiến việc đạt được một định nghĩa "phổ quát" về tình yêu trở nên khó khăn.</p>
+
+            <p>Tình yêu đôi khi được phân loại là tình yêu phi cá nhân hoặc tình yêu liên cá nhân. Tình yêu phi cá nhân là tình yêu dành cho một vật thể, nguyên tắc, hoặc mục tiêu mà một người có thể cam kết sâu sắc hoặc đánh giá cao. Ví dụ bao gồm tình yêu dành cho "cuộc sống chính nó", tình yêu dành cho một con thú nhồi bông, hoặc thậm chí tình yêu dành cho một sự nghiệp hoặc ý tưởng.</p>
+
+            <p>Tình yêu liên cá nhân là tình yêu giữa con người với nhau. Nó có thể đề cập đến tình yêu tồn tại giữa các thành viên gia đình, bạn bè, hoặc các cặp đôi. Đã có nhiều suy đoán suốt lịch sử về cơ sở của tình yêu, một số trong đó cố gắng giải thích tình yêu theo cơ sở sinh học, tâm lý học, và thậm chí là cơ sở tiến hóa.</p>
+
+            <p>Bất kể những gì bất kỳ nhà tâm lý học hoặc "chuyên gia" nào nói, cách một người nhìn nhận hoặc định nghĩa tình yêu là tùy thuộc vào họ, và kết quả của bất kỳ máy tính trực tuyến hoặc dự đoán tình yêu nào nên có ít hoặc không ảnh hưởng đến việc một người có chọn theo đuổi nó hay không.</p>
+
+            <h2>Tiếp cận Tình Yêu</h2>
+            <p>Nói chung, chúng ta bị thu hút bởi những người giống mình. Những người thuộc tầng lớp trung lưu tìm kiếm những loại người trung lưu tương tự, và chúng ta tìm kiếm những người, trong lớp của mình, thích cùng loại quần áo, âm nhạc, hoặc môi trường. Tất nhiên, đôi khi chúng ta thấy mình rất bị thu hút bởi những người hoàn toàn khác mình, thực sự là đối lập, và đó là vì chúng ta tìm kiếm sự thay đổi và kích thích.</p>
+
+            <p>Một số người nói rằng chúng ta tìm kiếm những người giống mình để hình thành một liên minh ổn định hơn, và để có con cái giống mình. Các nữ diễn viên nổi tiếng kết đôi với các ngôi sao rock, ví dụ, vì những người đàn ông như vậy thường giàu có và nổi tiếng như họ.</p>
+
+            <p>Nhưng thử thách của điều chưa biết là lớn. Một số người nói rằng chúng ta có xu hướng yêu những người bí ẩn và thách thức đối với chúng ta, vì họ đến với chúng ta với một hồ gene rất khác biệt. Vì vậy, con cái sẽ được lợi từ đầu vào di truyền rộng lớn hơn. Nhưng không có bằng chứng khoa học cho những khẳng định như vậy.</p>
+
+            <p>Đặc điểm ngoại hình quan trọng đối với cả hai giới, nhưng có phần quan trọng hơn đối với nam giới. Có một số cơ sở khoa học cho điều này. Theo Louann Brizendine, một giáo sư lâm sàng về tâm thần học tại Đại học California, San Francisco, và tác giả của "The Female Brain", bộ não nam giới xử lý hình ảnh nữ giới, trong khi bộ não nữ giới tiếp nhận một nam giới đẹp trai, nhưng cũng thể hiện hoạt động phán xét, suy nghĩ về tính cách của anh chàng cùng lúc.</p>
+
+            <p>Tình yêu chiếm lấy hầu hết hoạt động não bộ của bạn, Brizendine nói, và một khi nó đã cuốn hút bạn, nó không để bạn đi. Nó giữ cho các chất hóa học của bạn nhảy múa, đó là lý do tại sao bạn không thể loại bỏ người kia ra khỏi đầu mình.</p>
+
+            <p>Nhưng tất cả các nhà khoa học đều thừa nhận rằng không có lời giải thích thực sự cứng rắn nào cho lý do tại sao một người lại chọn người kia, thay vì người khác. Có lẽ sẽ không bao giờ có một khoa học về tình yêu, cũng không có cách nào để tính toán kết quả sẽ là gì. Vì vậy, hãy để tâm trí và trái tim của bạn quyết định.</p>
+        </div>
+    </div>
+
+    <script>
+        // Danh sách câu mô tả (ngẫu nhiên sẽ lấy 1 câu)
+        const loveSentences = [
+" Tình yêu của hai đứa giống hai làn đường song song: đôi lúc lệch nhịp, nhưng luôn hướng về cùng một điểm đến.",
+" Hai trái tim ấy hòa thành một giai điệu: chẳng cần hoàn hảo, chỉ cần bước chung một nhịp.",
+" Tình yêu của họ như ly trà sữa chung: mỗi người một hương vị, nhưng hoà lại thì ngọt hơn bất kỳ thứ gì.",
+" Hai đứa như hai mảnh ghép khác hình nhưng hợp nhau đến lạ, chạm vào là vừa khít.",
+" Tình yêu này với họ giống một buổi hoàng hôn: đẹp nhất khi cả hai đứng cạnh nhau mà ngắm.",
+" Hai người yêu nhau như đôi giày: chẳng giống nhau hoàn toàn, nhưng thiếu một chiếc là chẳng bước tiếp được.",
+" Tình yêu của hai đứa như chuyến xe đường dài: có lúc dằn xóc, nhưng ngồi cạnh nhau thì đoạn đường nào cũng đáng nhớ.",
+" Họ như hai tách cà phê khác vị, nhưng khi ngồi chung bàn lại tạo nên buổi sáng hoàn hảo.",
+" Tình yêu của cả hai giống bản nhạc đôi: mỗi người một giai điệu, hòa vào nhau mới thành một bài hát trọn vẹn.",
+" Hai đứa yêu nhau như bầu trời và gió: chẳng ràng buộc, nhưng lúc nào cũng tìm đến nhau theo cách rất tự nhiên.",
+" Tình yêu của hai đứa giống ngọn đèn hiên nhà: không quá sáng chói, nhưng đủ ấm để soi lối nhau về.",
+" Hai người như hai cuốn sách khác thể loại, nhưng khi đặt cạnh nhau lại tạo nên một kệ sách hoàn chỉnh.",
+" Tình yêu của họ như bữa cơm tối giản dị: chẳng cầu kỳ, nhưng chưa bao giờ thiếu vị.",
+" Hai đứa như hai vì sao trên cùng bầu trời: mỗi ngôi một vị trí, nhưng luôn tỏa sáng vì nhau.",
+" Tình yêu của cả hai giống một bản đồ: đôi khi lạc hướng, nhưng chỉ cần nhìn lại là vẫn tìm thấy điểm chung.",
+" Hai người như hai mùa khác nhau, chạm vào nhau lại tạo nên cả một năm trọn vẹn.",
+" Tình yêu ấy như buổi sáng cuối tuần: chậm rãi, ấm áp, và khiến người ta muốn kéo dài mãi.",
+" Hai đứa giống hai dòng nước nhỏ: cứ lặng lẽ chảy nhưng rồi gặp nhau để thành một dòng lớn hơn.",
+" Tình yêu của họ như chiếc áo len trong mùa lạnh: giản đơn, mềm mại, và luôn khiến người ta muốn khoác lên mỗi ngày.",
+" Hai người như hai ly nước trái cây khác màu, hoà vào nhau lại tươi mới và rực rỡ hơn.",
+" Tình yêu ấy giống câu chuyện kể trước khi ngủ: nhẹ nhàng, quen thuộc, và luôn khiến trái tim yên lại.",
+" Hai đứa như hai chiếc đèn lồng đêm rằm: đứng riêng thì đẹp, đứng cạnh thì sáng cả một góc trời.",
+" Tình yêu của họ như một khu vườn nhỏ: chăm chút từng ngày để nở ra những điều ngọt ngào.",
+" Hai người như hai giai đoạn của ngày: một người như bình minh, một người như hoàng hôn, gặp nhau là đủ cho cả một vòng thời gian.",
+" Tình yêu ấy như hơi ấm bàn tay: không ồn ào, không rực rỡ, nhưng luôn khiến cả hai muốn nắm chặt."
+        ];
+
+        function calculateLove(event) {
+            event.preventDefault();
+            const p1 = document.getElementById('person1').value.trim().toLowerCase();
+            const p2 = document.getElementById('person2').value.trim().toLowerCase();
+            const resultEl = document.getElementById('result');
+
+            if (!p1 || !p2) {
+                resultEl.classList.add('show');
+                resultEl.innerHTML = 'Vui lòng nhập tên của cả hai người!';
+                return;
+            }
+
+            // Sắp xếp tên để không phụ thuộc thứ tự nhập
+            const combined = [p1, p2].sort().join('|');
+
+            // Hash đơn giản, deterministc từ chuỗi
+            let hash = 0;
+            for (let i = 0; i < combined.length; i++) {
+                hash = (hash * 31 + combined.charCodeAt(i)) >>> 0; // giữ non-negative integer
+            }
+
+            // Chuyển khoảng 0..100 thành 80..100
+            // dùng %21 => 0..20 rồi +80 => 80..100
+            const percentage = 80 + (hash % 21);
+
+            // Thông điệp theo mức %
+            let message = '';
+            if (percentage === 100) {
+                message = 'Cưới Ngay Đi.';
+            } else if (percentage >= 95) {
+                message = 'Hợp phết đấy heheheeh.';
+            } else if (percentage >= 90) {
+                message = 'Đù có duyên r đấy bro, tới luôn.';
+            } else if (percentage >= 85) {
+                message = 'Hợp đôi yêu đi ngại gì.';
+            } else {
+                message = 'Ái chà chà.';
+            }
+
+            // Chọn 1 câu ngẫu nhiên từ danh sách (random)
+            const quote = loveSentences[Math.floor(Math.random() * loveSentences.length)];
+
+            resultEl.classList.add('show');
+            resultEl.innerHTML =
+                '<strong>' + percentage + '%</strong>' +
+                '<div class="message">' + message + '</div>' +
+                '<div class="quote">' + quote + '</div>';
+        }
+
+        function clearForm() {
+            document.getElementById('person1').value = '';
+            document.getElementById('person2').value = '';
+            const resultEl = document.getElementById('result');
+            resultEl.classList.remove('show');
+            resultEl.innerHTML = '';
+            document.getElementById('person1').focus();
+        }
+    </script>
+</body>
+</html>
